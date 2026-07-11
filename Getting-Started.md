@@ -87,7 +87,7 @@ Start by running the `/help` command to see all available slash commands and the
 
 ### 2. Activate MCP Servers (Optional)
 
-The template ships with 4 pre-configured MCP servers in `opencode.json`. Only `context7` (documentation queries) is enabled by default. If your project needs browser debugging, spreadsheet manipulation, or Jupyter notebooks:
+The template ships with 9 pre-configured MCP servers in `opencode.json`. Only `context7` (documentation queries) is enabled by default. If your project needs browser debugging, spreadsheet manipulation, web search, documentation queries, or Jupyter notebooks:
 
 1. Check [MCP Servers](MCP-Servers) for per-server prerequisites
 2. Set `"enabled": true` for the server you need in `opencode.json`

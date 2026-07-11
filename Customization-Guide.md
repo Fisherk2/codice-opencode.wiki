@@ -290,7 +290,7 @@ Each recipe follows the same structure: **Problem** → **Solution** → **Step-
 **Step-by-step (option A — skip it):**
 
 1. Follow the SDD cycle as usual through `/spec` → `/plan` → `/build` → `/test`.
-2. When `/test` finishes, it will suggest: *"Run `/code-simplify` to refactor and simplify the code, or run `/webperf` if you want to optimize web performance, or run `/review` to review the latest implementations."*
+2. When `/test` finishes, it will suggest: *"Run `/code-simplify` to refactor and simplify the code, or run `/webperf` to optimize web performance, or run `/review` to review the latest implementations."*
 3. Ignore the suggestion and call `/ship` directly if you are ready for launch. The SDD pipeline does not enforce a mandatory order.
 
 **Step-by-step (option B — hide the command):**
