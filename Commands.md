@@ -37,6 +37,10 @@ flowchart LR
 | **Maintain** | `/docs-update` | quetzalcoatl | Update, migrate, and synchronize documentation with the current codebase state. Creates ADRs for significant decisions. |
 | **Analyze** | `/diagnosis` | quetzalcoatl | Analyze issues (remote or local), run diagnostics, and document technical findings in `docs/diagnosis/`. Does not implement fixes — only documents. |
 | **Evolve** | `/evolve` | quetzalcoatl | Create new specs or modify existing ones for mature projects with established versions and documentation. |
+| **Sync** | `/sync` | tlaloc | Bidirectional git sync with 4 modes and 4 conflict resolution strategies. Can be invoked at any SDD phase. |
+| **Migrate** (optional) | `/migrate` | quetzalcoatl | Detects current tech stack, evaluates breaking changes, generates a structured migration plan with phases, steps, and rollback procedures. |
+| **Deploy** | `/deploy` | mictlantecuhtli | Post-`/ship` deployment automation. 3 modes: no workflow, betterable, established. Generates branch protection, PR templates, CI pipelines. |
+| **Analyze** | `/analyze` | quetzalcoatl | 8-dimension architecture analysis generating prioritized `TECH_DEBT.md`. Findings feed `/diagnosis`. |
 
 ### Flow Through the Cycle
 
@@ -226,7 +230,6 @@ Restart your OpenCode session so it recognizes the new command file.
 | 1 | `commands/<name>.md` | Create command file with frontmatter + numbered steps (auto-discovered) |
 | 2 | (Auto-Discovery) | Plugin detects `commands/<name>.md` automatically — no registration needed |
 | 3 | `opencode.json` `sddPipeline.intentPatterns` | (Optional) Add intent keywords for auto-detection |
-| 4 | [GitHub Wiki → Commands](https://github.com/fisherk2/codice-opencode/wiki/Commands) | (If SDD phase is new) Update phase suggestions |
 | 5 | Various command files | Update `## Suggested Next Step` blocks |
 | 6 | User guide + README | Add command to reference tables |
 
@@ -279,6 +282,22 @@ Invokes quetzalcoatl to analyze problems (remote issues or local bugs), run diag
 ### `/evolve` — Spec Evolution
 
 Invokes quetzalcoatl to create or modify specs for mature projects. Detects project maturity first — if the project is new, redirects to `/spec`. Never writes to tasks/ or implements code.
+
+### `/sync` — Bidirectional Git Sync
+
+Invokes tlaloc to perform bidirectional git sync with intelligent conflict resolution. 4 modes (full-sync, incremental-sync, dry-run, conflict-resolution) and 4 strategies (NEWER_WINS, GITHUB_WINS, LOCAL_WINS, INTELLIGENT_MERGE). Wildcard — can be invoked at any SDD phase. Pre-flight verifies git + remote. Issue #68. [Diagnosis](../diagnosis/fix09-sync-command.md)
+
+### `/migrate` (Optional) — Stack Migration Planning
+
+Invokes quetzalcoatl (optional, like `/design`) to generate a complete technology stack migration plan with impact analysis. Detects current stack from lock files, evaluates breaking changes, and generates `docs/MIGRATION.md` with rollback procedures. SDD position: before `/diagnosis`, `/docs-update`, `/evolve`. Issue #67. [Diagnosis](../diagnosis/fix10-migrate-command.md)
+
+### `/deploy` — Git Workflow and CI/CD Configuration
+
+Invokes mictlantecuhtli to configure and execute git workflow + CI/CD pipelines. SDD position: after `/ship`. 3 modes (no workflow, betterable, established) + analyze-only. Generates branch protection rules, PR templates, pipeline YAML, and updates `CONTRIBUTING.md`. Issue #64. [Diagnosis](../diagnosis/fix11-deploy-command.md)
+
+### `/analyze` — Architectural Analysis
+
+Invokes quetzalcoatl to perform multi-dimensional architectural analysis across 8 dimensions (system structure, design patterns, dependency architecture, data flow, scalability, security, testability, documentation). Generates prioritized `docs/TECH_DEBT.md` with Critical/High/Medium/Low findings. SDD position: after `/migrate`, before `/diagnosis` (findings feed the diagnosis process). Issue #57. [Diagnosis](../diagnosis/fix12-analyze-command.md)
 
 ## Links
 
