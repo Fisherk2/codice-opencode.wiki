@@ -80,7 +80,7 @@ Each recipe follows the same structure: **Problem** → **Solution** → **Step-
 
 **Problem:** The workspace has 12 SDD commands, but your workflow needs a custom phase — for example, a `/deploy` command that handles deployment to your specific infrastructure.
 
-**Solution:** Create a new command file in `commands/` and register it in the SDD pipeline plugin.
+**Solution:** Create a new command file in `commands/`. OpenCode discovers command files automatically — no registration step is required.
 
 **Step-by-step:**
 
@@ -113,25 +113,7 @@ Each recipe follows the same structure: **Problem** → **Solution** → **Step-
    > Deployment complete. Run `/diagnosis` to monitor for issues.
    ```
 
-2. Register the command in `.opencode/plugins/sdd-pipeline.ts`:
-   ```typescript
-   const COMMAND_AGENT_MAP: Record<string, string> = {
-     // ... existing commands ...
-     "/deploy": "tlaloc",
-   }
-   ```
-
-3. Optional: Add intent patterns so the SDD plugin auto-detects when a user's question should trigger `/deploy`:
-   ```typescript
-   const INTENT_PATTERNS: Record<string, string[]> = {
-     "/deploy": [
-       "deploy", "desplegar", "release", "push to production",
-       "go live", "roll out",
-     ],
-   }
-   ```
-
-4. Restart your OpenCode session.
+2. Restart your OpenCode session.
 
 **Verification:** Type `/deploy` in OpenCode. The command should load and the target agent (tlaloc, in this example) should follow the workflow steps you defined.
 
@@ -295,15 +277,9 @@ Each recipe follows the same structure: **Problem** → **Solution** → **Step-
 
 **Step-by-step (option B — hide the command):**
 
-1. Open `.opencode/plugins/sdd-pipeline.ts`.
-2. Remove `/review` from the `COMMAND_AGENT_MAP`:
-   ```typescript
-   const COMMAND_AGENT_MAP: Record<string, string> = {
-     "/spec": "quetzalcoatl",
-     // ... keep everything except "/review"
-   }
-   ```
-3. Restart OpenCode. The `/review` command will no longer be recognized.
+1. Open `commands/review.md`.
+2. Add `hidden: true` to the YAML frontmatter so the command no longer appears in suggestions.
+3. Restart OpenCode. The `/review` command will no longer be suggested.
 
 **Verification:** Type `/ship` after a build without running `/review` first. The ship command should proceed normally. If you removed the command, typing `/review` should produce a "command not found" response.
 
@@ -336,11 +312,7 @@ Each recipe follows the same structure: **Problem** → **Solution** → **Step-
    - `incident-response` — Incident management regardless of domain
    - `excel-analysis` — Data analysis for spreadsheets
 
-6. **Disable code-specific commands** — If you do not write code, consider hiding commands that are code-specific:
-   ```typescript
-   // In .opencode/plugins/sdd-pipeline.ts
-   // Remove: "/build", "/test", "/code-simplify", "/review"
-   ```
+6. **Disable code-specific commands** — If you do not write code, consider hiding commands that are code-specific by adding `hidden: true` to their frontmatter in `commands/` (e.g. `/build`, `/test`, `/code-simplify`, `/review`).
    Or simply ignore them — they will not interfere if you do not call them.
 
 **Verification:** Run through the SDD cycle for a non-coding deliverable. For example, run `/spec` with "I want to create a technical documentation site for a REST API." The agent should produce a `SPEC.md` with sections for audience analysis, content structure, style guide, and delivery timeline — without assuming code implementation.
@@ -357,7 +329,6 @@ These files are marked as **obligatorio** in the template — they will be overw
 |------|--------|
 | `agents/*.md` | Agent behavior definitions are updated with template releases |
 | `commands/*.md` | Command workflows may be updated to fix bugs or add features |
-| `.opencode/plugins/sdd-pipeline.ts` | SDD routing and validation logic is maintained by the template |
 | `opencode.json` (model/permission sections) | Core configuration updated with each release |
 
 ### Files That Are Yours to Customize
